@@ -139,7 +139,7 @@ def winner(board):
 
     # No winner found
     return None
-    # TODO: Return X, O or None
+    # Return X, O or None
     pass
 
 
@@ -159,15 +159,33 @@ def terminal(board):
 # ============================================================
 # 9. UTILITY
 # ============================================================
+test_board = [
+    [X, X, X],
+    [O, EMPTY, O],
+    [EMPTY, EMPTY, EMPTY]
+]
+
 
 def utility(board):
 
-    # TODO: Return 1 if X wins
-    # TODO: Return -1 if O wins
-    # TODO: Return 0 for a draw
+    # Identify the winning player
+    winning_player = winner(board)
 
-    pass
+    # Return 1 if X wins
+    if winning_player == X:
+        return 1
 
+    # Return -1 if O wins
+    elif winning_player == O:
+        return -1
+
+    # Return 0 for a draw
+    else:
+        return 0
+
+
+print_board(test_board)
+print("Utility:", utility(test_board))
 
 # ============================================================
 # 10. MAXIMISING PLAYER
