@@ -114,11 +114,32 @@ def result(board, action):
 
 def winner(board):
 
-    # TODO: Check horizontal wins
-    # TODO: Check vertical wins
-    # TODO: Check diagonal wins
-    # TODO: Return X, O or None
+    # Check horizontal wins
+    for  row in range(3):
+        if board[row][0] == board[row][1] == board[row][2]:
+            if board[row][0] != EMPTY:
+                return board[row][0]
 
+    # Check vertical wins
+    for col in range(3):
+        if board[0][col] == board[1][col] == board[2][col]:
+            if board[0][col] != EMPTY:
+                return board[0][col]
+
+    # Check diagonal wins
+    # Check main diagonal
+    if board[0][0] == board[1][1] == board[2][2]:
+        if board[1][1] != EMPTY:
+            return board[1][1]
+
+    # Check opposite diagonal
+    if board[0][2] == board[1][1] == board[2][0]:
+        if board[1][1] != EMPTY:
+            return board[1][1]
+
+    # No winner found
+    return None
+    # TODO: Return X, O or None
     pass
 
 
@@ -128,12 +149,12 @@ def winner(board):
 
 def terminal(board):
 
-    # TODO: Check if there is a winner
-    # TODO: Check if the board is full
-    # TODO: Return True or False
-
+    # Check if there is a winner
+    if winner(board) != None or len(actions(board)) == 0:
+        return True
+    else:
+        return False
     pass
-
 
 # ============================================================
 # 9. UTILITY
@@ -222,20 +243,20 @@ def play_game():
 # 16. TESTING
 # ============================================================
 
-board = initial_state()
+# board = initial_state()
 
-board[0][0] = X
-board[1][1] = O
+# board[0][0] = X
+# board[1][1] = O
 
-print("Original board:")
-print_board(board)
+# print("Original board:")
+# print_board(board)
 
-print("\nCurrent player:", player(board))
-print("Available actions:", actions(board))
+# print("\nCurrent player:", player(board))
+# print("Available actions:", actions(board))
 
-new_board = result(board, (0, 1))
+# new_board = result(board, (0, 1))
 
-print("\nNew board:")
-print_board(new_board)
+# print("\nNew board:")
+# print_board(new_board)
 
-print("\nNext player:", player(new_board))
+# print("\nNext player:", player(new_board))
