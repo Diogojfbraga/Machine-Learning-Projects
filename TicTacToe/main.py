@@ -115,7 +115,7 @@ def result(board, action):
 def winner(board):
 
     # Check horizontal wins
-    for  row in range(3):
+    for row in range(3):
         if board[row][0] == board[row][1] == board[row][2]:
             if board[row][0] != EMPTY:
                 return board[row][0]
@@ -126,7 +126,6 @@ def winner(board):
             if board[0][col] != EMPTY:
                 return board[0][col]
 
-    # Check diagonal wins
     # Check main diagonal
     if board[0][0] == board[1][1] == board[2][2]:
         if board[1][1] != EMPTY:
@@ -139,8 +138,6 @@ def winner(board):
 
     # No winner found
     return None
-    # Return X, O or None
-    pass
 
 
 # ============================================================
@@ -149,22 +146,16 @@ def winner(board):
 
 def terminal(board):
 
-    # Check if there is a winner
-    if winner(board) != None or len(actions(board)) == 0:
+    # Check if there is a winner or the board is full
+    if winner(board) is not None or len(actions(board)) == 0:
         return True
     else:
         return False
-    pass
+
 
 # ============================================================
 # 9. UTILITY
 # ============================================================
-test_board = [
-    [X, X, X],
-    [O, EMPTY, O],
-    [EMPTY, EMPTY, EMPTY]
-]
-
 
 def utility(board):
 
@@ -184,20 +175,33 @@ def utility(board):
         return 0
 
 
-print_board(test_board)
-print("Utility:", utility(test_board))
-
 # ============================================================
 # 10. MAXIMISING PLAYER
 # ============================================================
 
 def max_value(board):
 
-    # TODO: Check if the game has ended
-    # TODO: Explore possible actions recursively
-    # TODO: Return the highest score
+    # Stop if the game has ended
+    if terminal(board):
+        return utility(board)
 
-    pass
+    # Initialise the lowest possible score
+    best_score = float("-inf")
+
+    # Explore every available action
+    for action in actions(board):
+
+        # Simulate X's movement
+        new_board = result(board, action)
+
+        # Evaluate O's response
+        score = min_value(new_board)
+
+        # Keep the highest score
+        if score > best_score:
+            best_score = score
+
+    return best_score
 
 
 # ============================================================
@@ -206,11 +210,27 @@ def max_value(board):
 
 def min_value(board):
 
-    # TODO: Check if the game has ended
-    # TODO: Explore possible actions recursively
-    # TODO: Return the lowest score
+    # Stop if the game has ended
+    if terminal(board):
+        return utility(board)
 
-    pass
+    # Initialise the highest possible score
+    best_score = float("inf")
+
+    # Explore every available action
+    for action in actions(board):
+
+        # Simulate O's movement
+        new_board = result(board, action)
+
+        # Evaluate X's response
+        score = max_value(new_board)
+
+        # Keep the lowest score
+        if score < best_score:
+            best_score = score
+
+    return best_score
 
 
 # ============================================================
@@ -219,12 +239,44 @@ def min_value(board):
 
 def minimax(board):
 
-    # TODO: Check if the game has ended
-    # TODO: Determine the current player
-    # TODO: Evaluate available actions
-    # TODO: Return the best action
+    # Check if the game has ended
+    if terminal(board):
+        return None
 
-    pass
+    # Identify the current player
+    current_player = player(board)
+
+    best_action = None
+
+    # X wants the highest score
+    if current_player == X:
+
+        best_score = float("-inf")
+
+        for action in actions(board):
+
+            new_board = result(board, action)
+            score = min_value(new_board)
+
+            if score > best_score:
+                best_score = score
+                best_action = action
+
+    # O wants the lowest score
+    else:
+
+        best_score = float("inf")
+
+        for action in actions(board):
+
+            new_board = result(board, action)
+            score = max_value(new_board)
+
+            if score < best_score:
+                best_score = score
+                best_action = action
+
+    return best_action
 
 
 # ============================================================
@@ -233,48 +285,91 @@ def minimax(board):
 
 def play_game():
 
-    # TODO: Initialise the board
-    # TODO: Handle human movements
-    # TODO: Handle AI movements
-    # TODO: Repeat until the game ends
-    # TODO: Display the result
+    board = initial_state()
 
-    pass
+    human = X
+    computer = O
+
+    print("TIC-TAC-TOE WITH MINIMAX")
+    print("------------------------------")
+    print("You are X")
+    print("Computer is O")
+    print("Use coordinates between 0 and 2.")
+
+    # Continue until the game ends
+    while not terminal(board):
+
+        print()
+        print_board(board)
+        print()
+
+        current_player = player(board)
+
+        # Human movement
+        if current_player == human:
+
+            try:
+                row = int(input("Enter row (0-2): "))
+                col = int(input("Enter column (0-2): "))
+
+                action = (row, col)
+
+                if action not in actions(board):
+                    print("Invalid movement. Try again.")
+                    continue
+
+            except ValueError:
+                print("Please enter a valid number.")
+                continue
+
+        # Computer movement
+        elif current_player == computer:
+
+            print("Computer is thinking...")
+
+            action = minimax(board)
+
+            print("Computer selected:", action)
+
+        # Update the board
+        board = result(board, action)
+
+    # Display the final board
+    print("\nFINAL BOARD")
+    print("------------------------------")
+
+    print_board(board)
+
+    # Display the game outcome
+    winning_player = winner(board)
+
+    if winning_player == human:
+        print("\nYou win!")
+
+    elif winning_player == computer:
+        print("\nComputer wins!")
+
+    else:
+        print("\nIt's a draw!")
 
 
 # ============================================================
 # 14. OPTIMISATION
 # ============================================================
 
-# TODO: Implement alpha-beta pruning
-# TODO: Compare algorithm performance
+# Future improvement: Implement alpha-beta pruning
 
 
 # ============================================================
 # 15. GRAPHICAL INTERFACE
 # ============================================================
 
-# TODO: Create a graphical interface using Tkinter
+# Future improvement: Create a graphical interface using Tkinter
 
 
 # ============================================================
-# 16. TESTING
+# 16. PROGRAM EXECUTION
 # ============================================================
 
-# board = initial_state()
-
-# board[0][0] = X
-# board[1][1] = O
-
-# print("Original board:")
-# print_board(board)
-
-# print("\nCurrent player:", player(board))
-# print("Available actions:", actions(board))
-
-# new_board = result(board, (0, 1))
-
-# print("\nNew board:")
-# print_board(new_board)
-
-# print("\nNext player:", player(new_board))
+if __name__ == "__main__":
+    play_game()
